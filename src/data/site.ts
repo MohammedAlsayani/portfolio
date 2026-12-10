@@ -13,9 +13,4 @@ export const SITE = {
     github: "https://github.com/MohammedAlsayani",
     linkedin: "https://www.linkedin.com/in/mohammed-alsayani",
   },
-  template: {
-    author: "Dillion Verma",
-    url: "https://github.com/magicuidesign/portfolio",
-    license: "MIT",
-  },
 } as const;

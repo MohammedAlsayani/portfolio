@@ -416,8 +416,6 @@ export const en = {
   },
   footer: {
     builtBy: "Designed & built in Riyadh.",
-    templateCredit: "Based on the open-source portfolio template by",
-    license: "MIT License",
   },
 };
 

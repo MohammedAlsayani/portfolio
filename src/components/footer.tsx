@@ -7,13 +7,6 @@ export function Footer({ t }: { t: SiteContent["footer"] }) {
       <p>
         © {new Date().getFullYear()} {SITE.name} · {t.builtBy}
       </p>
-      <p className="mt-1">
-        {t.templateCredit}{" "}
-        <a href={SITE.template.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
-          {SITE.template.author}
-        </a>{" "}
-        ({t.license}).
-      </p>
     </footer>
   );
 }
