@@ -2,11 +2,13 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { GlowCard } from "@/components/glow-card";
 import { Picture } from "@/components/picture";
 import { SectionHeading } from "@/components/section/section-heading";
+import { StoreLinks } from "@/components/store-links";
 import { BentoGrid } from "@/components/ui/bento-grid";
 import type { SiteContent } from "@/content/en";
-import { FEATURED_APPS, type FeaturedApp, type Shot } from "@/data/apps";
+import { appPath, FEATURED_APPS, formatMonth, type FeaturedApp, type Shot } from "@/data/apps";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 type AppsCopy = SiteContent["apps"];
 
@@ -17,14 +19,13 @@ const SIZE_CLASSES: Record<FeaturedApp["size"], string> = {
 };
 
 export function Apps({ t, lang }: { t: AppsCopy; lang: string }) {
-  const month = new Intl.DateTimeFormat(lang, { month: "short", year: "numeric", timeZone: "UTC" });
   return (
     <section id="apps" aria-labelledby="apps-title" className="scroll-mt-8 py-20">
       <SectionHeading id="apps-title" title={t.title} subtitle={t.subtitle} />
       <BentoGrid className="auto-rows-auto grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
         {FEATURED_APPS.map((app, i) => (
           <BlurFade key={app.slug} inView delay={Math.min(i, 3) * 0.06} className={SIZE_CLASSES[app.size]}>
-            <AppCard app={app} t={t} released={month.format(new Date(`${app.released}-01T00:00:00Z`))} />
+            <AppCard app={app} t={t} released={formatMonth(app.released, lang)} />
           </BlurFade>
         ))}
       </BentoGrid>
@@ -40,7 +41,8 @@ function AppCard({ app, t, released }: { app: FeaturedApp; t: AppsCopy; released
 
   return (
     <GlowCard>
-      <article className={cn("flex h-full flex-col", isWide && "lg:flex-row-reverse")}>
+      {/* The whole card opens the detail page via the stretched title link; store buttons sit above it. */}
+      <article className={cn("relative flex h-full cursor-pointer flex-col", isWide && "lg:flex-row-reverse")}>
         <ScreenshotFan
           shots={app.shots}
           alt={t.screenshotsAlt.replace("{name}", copy.name)}
@@ -59,7 +61,14 @@ function AppCard({ app, t, released }: { app: FeaturedApp; t: AppsCopy; released
               className="size-11 shrink-0 overflow-hidden rounded-xl border shadow-sm"
             />
             <div className="min-w-0 flex-1">
-              <h3 className="text-lg font-semibold leading-tight">{copy.name}</h3>
+              <h3 className="text-lg font-semibold leading-tight">
+                <Link
+                  href={appPath(app.slug)}
+                  className="rounded-sm after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring"
+                >
+                  {copy.name}
+                </Link>
+              </h3>
               <p className="text-sm text-muted-foreground">{copy.tagline}</p>
             </div>
             <time dateTime={app.released} className="shrink-0 text-xs tabular-nums text-muted-foreground">
@@ -83,38 +92,16 @@ function AppCard({ app, t, released }: { app: FeaturedApp; t: AppsCopy; released
             ))}
           </ul>
 
-          <div className="mt-auto flex flex-col gap-2 pt-2">
-            {app.links.map((group) => {
-              const groupLabel = group.labelKey && "rider" in copy ? copy[group.labelKey] : undefined;
-              const accessibleName = groupLabel ? `${copy.name} ${groupLabel}` : copy.name;
-              return (
-                <div key={group.labelKey ?? "main"} className="flex flex-wrap items-center gap-1.5">
-                  {groupLabel && <span className="basis-full text-xs font-medium text-muted-foreground">{groupLabel}</span>}
-                  {group.appStore && <StoreLink href={group.appStore} label={t.appStore} appName={accessibleName} />}
-                  {group.googlePlay && <StoreLink href={group.googlePlay} label={t.googlePlay} appName={accessibleName} />}
-                </div>
-              );
-            })}
+          <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-2">
+            <StoreLinks app={app} t={t} />
+            <span aria-hidden="true" className="inline-flex items-center gap-1 text-[13px] font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+              {t.viewDetails}
+              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
+            </span>
           </div>
         </div>
       </article>
     </GlowCard>
-  );
-}
-
-/** Plain text store button: official badges are licensed to app publishers only. */
-function StoreLink({ href, label, appName }: { href: string; label: string; appName: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex h-8 items-center gap-1 rounded-full border bg-background px-3 text-[13px] font-medium transition-colors hover:border-foreground/30 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-    >
-      <span className="sr-only">{appName}: </span>
-      {label}
-      <ArrowUpRight aria-hidden="true" className="size-3.5 opacity-60" />
-    </a>
   );
 }
 

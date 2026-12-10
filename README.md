@@ -20,6 +20,8 @@ npm run build      # static site in ./out
 | What | File |
 | --- | --- |
 | All English copy (hero, apps, experience, skills…) | `src/content/en.ts` |
+| App detail pages (overview, what I built, features, stack) | `apps.items.<slug>.detail` in `src/content/en.ts` |
+| Detail page layout (`/apps/<slug>/`) | `src/app/apps/[slug]/page.tsx` |
 | Name, email, social links | `src/data/site.ts` |
 | Store IDs (App Store / Google Play) | `src/data/store-ids.json` |
 | Which apps are featured, release month, bento size, screenshots | `src/data/apps.ts` |
@@ -35,7 +37,7 @@ npm run images        # regenerates AVIF/WebP
 ### Updating the share image / favicon
 
 ```bash
-npm run brand         # writes public/og.png, src/app/icon.svg, src/app/apple-icon.png
+npm run brand         # writes public/og.png, public/og/<slug>.png, src/app/icon.svg, src/app/apple-icon.png
 ```
 
 ## Adding Arabic later

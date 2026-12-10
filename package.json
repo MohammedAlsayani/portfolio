@@ -15,7 +15,7 @@
     "images": "node scripts/optimize-images.mjs",
     "predev": "npm run images",
     "prebuild": "npm run images",
-    "brand": "node scripts/make-brand-assets.mjs"
+    "brand": "node --no-warnings scripts/make-brand-assets.mjs"
   },
   "dependencies": {
     "@radix-ui/react-icons": "^1.3.2",
