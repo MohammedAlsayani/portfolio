@@ -1,0 +1,51 @@
+{
+  "$comment": "Single source of store identifiers. Read by scripts/fetch-store-media.mjs (downloads screenshots) and src/data/apps.ts (renders links). `country` = storefront for the iTunes lookup; `linkStorefront` = storefront in the public App Store link (omitted = generic link).",
+  "apps": [
+    {
+      "slug": "cleanlife",
+      "appStoreId": "6762178871",
+      "playId": "sa.cleanlife.client",
+      "country": "sa",
+      "linkStorefront": "sa"
+    },
+    {
+      "slug": "waselni",
+      "appStoreId": "6743347587",
+      "playId": "sa.waselni.users",
+      "country": "sa",
+      "linkStorefront": "sa"
+    },
+    {
+      "slug": "waselni-captain",
+      "appStoreId": "6743423437",
+      "playId": "sa.waselni.driver",
+      "country": "sa",
+      "linkStorefront": "sa"
+    },
+    {
+      "slug": "qoot",
+      "appStoreId": "6740815271",
+      "playId": "com.psitsa.qoot_customer",
+      "country": "sa"
+    },
+    {
+      "slug": "icar",
+      "playId": "com.rqmanh.icar"
+    },
+    {
+      "slug": "bzzz",
+      "appStoreId": "6642678205",
+      "country": "sa"
+    },
+    {
+      "slug": "salonbook",
+      "playId": "com.salonbook.user"
+    },
+    {
+      "slug": "istisharati",
+      "appStoreId": "6473651803",
+      "playId": "com.app.istisharati",
+      "country": "sa"
+    }
+  ]
+}
