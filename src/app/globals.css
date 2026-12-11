@@ -157,6 +157,8 @@
     @apply bg-background text-foreground;
   }
 
+  /* Smooth for in-page links (nav bar, "See the apps") only: data-scroll-behavior="smooth"
+     on <html> makes Next.js jump straight to the top when opening another page, e.g. an app card. */
   html {
     scroll-behavior: smooth;
   }

@@ -65,7 +65,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={htmlLang} dir={dir} className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
+    <html lang={htmlLang} dir={dir} data-scroll-behavior="smooth" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <body className={cn("min-h-dvh bg-background font-sans antialiased", geist.variable, geistMono.variable)}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <a
