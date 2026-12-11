@@ -37,8 +37,11 @@ const Dock = ({ className, children, magnification = DEFAULT_MAGNIFICATION, dist
   return (
     <DockContext.Provider value={{ mouseX, magnification, distance }}>
       <motion.div
-        onMouseMove={(e) => mouseX.set(e.pageX)}
-        onMouseLeave={() => mouseX.set(Infinity)}
+        // Magnify for a real mouse only. On touch screens a tap sends a synthetic
+        // mousemove with no matching mouseleave, which left the icon stuck enlarged.
+        onPointerMove={(e) => mouseX.set(e.pointerType === "mouse" ? e.pageX : Infinity)}
+        onPointerLeave={() => mouseX.set(Infinity)}
+        onPointerCancel={() => mouseX.set(Infinity)}
         className={cn("mx-auto w-max h-full flex items-end justify-center overflow-visible rounded-full border", className)}
       >
         {children}
