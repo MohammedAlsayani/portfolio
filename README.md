@@ -48,7 +48,7 @@ Components use logical spacing (`ms-*`, `ps-*`, `start-*`, `border-s`), so an `a
 ## Performance & accessibility
 
 - Images are pre-encoded to AVIF/WebP at 2 widths and lazy-loaded below the fold.
-- Heavy effects are kept off phones: no particle canvas, a static gradient name, and fades without blur.
+- Heavy effects are kept off phones: no particle canvas and fades without blur.
 - With *Reduce Motion* on, every animation is skipped: typing text and counters show their final values immediately.
 - Local Lighthouse (gzip server, simulated throttling): mobile 93–94 performance, desktop 100, and 100 for accessibility, best practices and SEO.
 

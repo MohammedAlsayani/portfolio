@@ -45,8 +45,8 @@ const background = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height=
   <rect width="${W}" height="${H}" fill="url(#o)"/>
   <rect width="${W}" height="${H}" fill="url(#b)"/>
   <text x="72" y="118" font-family="${MONO}" font-size="20" letter-spacing="3" fill="#a1a1aa">MOBILE APPLICATION DEVELOPER · RIYADH</text>
-  <text x="68" y="212" font-family="${FONT}" font-weight="800" font-size="74" letter-spacing="-2" fill="url(#name)">Mohammed</text>
-  <text x="68" y="292" font-family="${FONT}" font-weight="800" font-size="74" letter-spacing="-2" fill="url(#name)">Alsayani</text>
+  <text x="68" y="212" font-family="${FONT}" font-weight="800" font-size="74" letter-spacing="-2" fill="#fafafa">Mohammed</text>
+  <text x="68" y="292" font-family="${FONT}" font-weight="800" font-size="74" letter-spacing="-2" fill="#fafafa">Alsayani</text>
   <text x="72" y="350" font-family="${MONO}" font-size="24" fill="#e4e4e7">iOS · Swift &amp; SwiftUI · Flutter</text>
   <text x="72" y="430" font-family="${FONT}" font-weight="600" font-size="30" fill="#fafafa">I build the apps people open</text>
   <text x="72" y="470" font-family="${FONT}" font-weight="600" font-size="30" fill="#fafafa">without thinking twice.</text>
@@ -96,7 +96,7 @@ for (const [slug, [l, r, c]] of Object.entries(APP_FANS)) {
     <linearGradient id="name" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${ORANGE}"/><stop offset="1" stop-color="${BLUE}"/></linearGradient>
   </defs>
   <rect width="${W}" height="${H}" fill="#0b0b0c"/><rect width="${W}" height="${H}" fill="url(#o)"/><rect width="${W}" height="${H}" fill="url(#b)"/>
-  <text x="72" y="328" font-family="${FONT}" font-weight="800" font-size="76" letter-spacing="-2" fill="url(#name)">${esc(copy.name)}</text>
+  <text x="72" y="328" font-family="${FONT}" font-weight="800" font-size="76" letter-spacing="-2" fill="#fafafa">${esc(copy.name)}</text>
   <text x="72" y="382" font-family="${FONT}" font-weight="500" font-size="30" fill="#e4e4e7">${esc(copy.tagline)}</text>
   <text x="72" y="430" font-family="${MONO}" font-size="20" fill="#a1a1aa">${esc(copy.detail.platforms)}</text>
   ${badge}

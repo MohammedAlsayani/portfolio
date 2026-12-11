@@ -1,5 +1,4 @@
 import { HeroParticles } from "@/components/hero-particles";
-import { AnimatedGradientText } from "@/components/ui/animated-gradient-text";
 import { TypingAnimation } from "@/components/ui/typing-animation";
 import type { SiteContent } from "@/content/en";
 import { SITE } from "@/data/site";
@@ -22,9 +21,7 @@ export function Hero({ t }: { t: SiteContent["hero"] }) {
         </p>
 
         <h1 id="hero-title" className="text-5xl font-bold tracking-tighter text-balance sm:text-6xl md:text-7xl">
-          <AnimatedGradientText colorFrom="#F05138" colorTo="#54C5F8" speed={1.2} className="max-md:animate-none max-md:bg-size-[200%_100%]">
-            {SITE.name}
-          </AnimatedGradientText>
+          {SITE.name}
         </h1>
 
         <p className="mt-4 min-h-[1.75em] font-mono text-lg text-foreground/80 sm:text-xl">
