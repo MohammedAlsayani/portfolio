@@ -59,6 +59,7 @@ const personJsonLd = {
   email: `mailto:${SITE.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Riyadh", addressCountry: "SA" },
   sameAs: [SITE.social.linkedin, SITE.social.github],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Ibb University" },
   knowsAbout: ["iOS development", "Swift", "SwiftUI", "Flutter", "Dart", "Android development"],
 };
 

@@ -393,20 +393,26 @@ export const en = {
       { name: "Product details", items: ["RTL localization", "Deep linking", "Push notifications", "Design systems", "Figma"] },
     ],
   },
+  education: {
+    title: "Education",
+    degree: "Bachelor's in Computer Science & Information Technology",
+    school: "Ibb University",
+    year: "2023",
+    yearLabel: "Graduated",
+    languagesLabel: "Languages",
+    languages: [
+      { name: "Arabic", level: "Native" },
+      { name: "English", level: "Advanced" },
+    ],
+  },
   credentials: {
-    title: "Certifications & education",
+    title: "Certifications",
     certifications: [
       { name: "Flutter Advanced Course: Bloc and MVVM Pattern", issuer: "Udemy" },
       { name: "Google IT Support Professional Certificate", issuer: "Coursera" },
       { name: "IBM Cybersecurity Analyst Professional Certificate", issuer: "IBM Security Learning Services" },
       { name: "TOEFL English Language Certificate", issuer: "YALY Institute, Sana'a" },
     ],
-    education: {
-      degree: "Bachelor's in Computer Science & Information Technology",
-      school: "Ibb University",
-      year: "2023",
-    },
-    languages: "Arabic (native) · English (advanced)",
   },
   contact: {
     title: "Got an app that needs to ship?",
