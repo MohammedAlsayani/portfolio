@@ -12,7 +12,7 @@ export function Credentials({ t }: { t: SiteContent["credentials"] }) {
           <li key={cert.name}>
             <BlurFade inView delay={(i % 2) * 0.05} className="h-full">
               <div className="flex h-full items-start gap-3 rounded-2xl border bg-card/40 p-4">
-                <Award aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[#F05138]" />
+                <Award aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
                 <div>
                   <p className="font-medium leading-snug">{cert.name}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{cert.issuer}</p>

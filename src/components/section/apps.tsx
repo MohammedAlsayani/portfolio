@@ -77,7 +77,7 @@ function AppCard({ app, t, released }: { app: FeaturedApp; t: AppsCopy; released
           </header>
 
           {badge && (
-            <p className="w-fit rounded-full bg-linear-to-r from-[#F05138]/15 to-[#54C5F8]/15 px-3 py-1 text-xs font-semibold text-foreground ring-1 ring-foreground/10">
+            <p className="w-fit rounded-full bg-muted px-3 py-1 text-xs font-semibold text-foreground ring-1 ring-foreground/10">
               {badge}
             </p>
           )}

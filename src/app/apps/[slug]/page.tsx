@@ -164,8 +164,8 @@ export default async function AppPage({ params }: Params) {
                 <ul className="mt-4 space-y-3">
                   {copy.detail.built.map((item) => (
                     <li key={item} className="flex gap-3 leading-relaxed text-foreground/90">
-                      <span aria-hidden="true" className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-linear-to-br from-[#F05138] to-[#54C5F8]">
-                        <Check className="size-3 text-white" strokeWidth={3} />
+                      <span aria-hidden="true" className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-foreground">
+                        <Check className="size-3 text-background" strokeWidth={3} />
                       </span>
                       {item}
                     </li>
@@ -244,7 +244,7 @@ function Fact({ label, value, highlight }: { label: string; value: string; highl
     <div
       className={
         highlight
-          ? "flex items-center gap-2 rounded-full bg-linear-to-r from-[#F05138]/15 to-[#54C5F8]/15 px-3 py-1.5 ring-1 ring-foreground/10"
+          ? "flex items-center gap-2 rounded-full bg-muted px-3 py-1.5 ring-1 ring-foreground/10"
           : "flex items-center gap-2 rounded-full border px-3 py-1.5"
       }
     >

@@ -8,12 +8,6 @@ export function Hero({ t }: { t: SiteContent["hero"] }) {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[88svh] items-center">
       <HeroParticles />
-      {/* Soft brand glow: Swift orange → Flutter blue */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-20 mx-auto h-[520px] max-w-4xl opacity-50 dark:opacity-40"
-        style={{ background: "radial-gradient(40% 45% at 35% 40%, #F0513833, transparent 70%), radial-gradient(40% 45% at 65% 60%, #54C5F833, transparent 70%)" }}
-      />
       <div className="w-full py-16">
         <p className="mb-6 inline-flex items-center gap-2 rounded-full border bg-background/80 px-3 py-1 text-sm text-muted-foreground">
           <MapPin aria-hidden="true" className="size-3.5" />

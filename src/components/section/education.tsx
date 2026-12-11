@@ -11,7 +11,7 @@ export function Education({ t }: { t: SiteContent["education"] }) {
         <BlurFade inView className="h-full">
           <div className="flex h-full items-start gap-4 rounded-2xl border bg-card/40 p-5">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border bg-background">
-              <GraduationCap aria-hidden="true" className="size-5 text-[#54C5F8]" />
+              <GraduationCap aria-hidden="true" className="size-5 text-muted-foreground" />
             </span>
             <div>
               <h3 className="text-lg font-semibold leading-snug text-balance">{t.degree}</h3>
@@ -25,7 +25,7 @@ export function Education({ t }: { t: SiteContent["education"] }) {
         <BlurFade inView delay={0.05} className="h-full">
           <div className="flex h-full items-start gap-4 rounded-2xl border bg-card/40 p-5">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border bg-background">
-              <Languages aria-hidden="true" className="size-5 text-[#54C5F8]" />
+              <Languages aria-hidden="true" className="size-5 text-muted-foreground" />
             </span>
             <div className="min-w-0 flex-1">
               <h3 className="text-lg font-semibold leading-snug">{t.languagesLabel}</h3>

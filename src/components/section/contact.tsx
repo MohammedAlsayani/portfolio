@@ -10,11 +10,6 @@ export function Contact({ t }: { t: SiteContent["contact"] }) {
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-8 py-24">
       <BlurFade inView>
         <div className="relative isolate overflow-hidden rounded-3xl border bg-card/40 px-6 py-14 text-center sm:px-12">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 opacity-60"
-            style={{ background: "radial-gradient(50% 60% at 50% 0%, #F0513826, transparent), radial-gradient(40% 50% at 80% 100%, #54C5F826, transparent)" }}
-          />
           <h2 id="contact-title" className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             {t.title}
           </h2>

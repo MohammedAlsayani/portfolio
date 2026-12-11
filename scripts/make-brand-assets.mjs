@@ -18,15 +18,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FONT = "'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif";
 const MONO = "'SF Mono',Menlo,Consolas,monospace";
 const SITE_NAME = "Mohammed Alsayani";
-const ORANGE = "#F05138";
-const BLUE = "#54C5F8";
 
 // ---------- favicon ----------
 const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ORANGE}"/><stop offset="1" stop-color="${BLUE}"/></linearGradient></defs>
   <rect width="64" height="64" rx="14" fill="#0b0b0c"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="url(#g)" stroke-width="3"/>
-  <text x="32" y="42" text-anchor="middle" font-family="${FONT}" font-weight="700" font-size="27" fill="url(#g)">MA</text>
+  <text x="32" y="42" text-anchor="middle" font-family="${FONT}" font-weight="700" font-size="27" fill="#fafafa">MA</text>
 </svg>
 `;
 await writeFile(path.join(root, "src/app/icon.svg"), iconSvg);
@@ -36,14 +32,7 @@ await sharp(Buffer.from(iconSvg), { density: 600 }).resize(180, 180).png().toFil
 const W = 1200;
 const H = 630;
 const background = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-  <defs>
-    <radialGradient id="o" cx="0.18" cy="0.05" r="0.6"><stop offset="0" stop-color="${ORANGE}" stop-opacity="0.32"/><stop offset="1" stop-color="${ORANGE}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="b" cx="0.85" cy="0.95" r="0.6"><stop offset="0" stop-color="${BLUE}" stop-opacity="0.28"/><stop offset="1" stop-color="${BLUE}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${ORANGE}"/><stop offset="1" stop-color="${BLUE}"/></linearGradient>
-  </defs>
   <rect width="${W}" height="${H}" fill="#0b0b0c"/>
-  <rect width="${W}" height="${H}" fill="url(#o)"/>
-  <rect width="${W}" height="${H}" fill="url(#b)"/>
   <text x="72" y="118" font-family="${MONO}" font-size="20" letter-spacing="3" fill="#a1a1aa">MOBILE APPLICATION DEVELOPER · RIYADH</text>
   <text x="68" y="212" font-family="${FONT}" font-weight="800" font-size="74" letter-spacing="-2" fill="#fafafa">Mohammed</text>
   <text x="68" y="292" font-family="${FONT}" font-weight="800" font-size="74" letter-spacing="-2" fill="#fafafa">Alsayani</text>
@@ -90,12 +79,7 @@ for (const [slug, [l, r, c]] of Object.entries(APP_FANS)) {
   const copy = en.apps.items[slug];
   const badge = copy.badge ? `<text x="72" y="488" font-family="${FONT}" font-weight="600" font-size="24" fill="#fafafa">${esc(copy.badge)}</text>` : "";
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-  <defs>
-    <radialGradient id="o" cx="0.18" cy="0.05" r="0.6"><stop offset="0" stop-color="${ORANGE}" stop-opacity="0.3"/><stop offset="1" stop-color="${ORANGE}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="b" cx="0.85" cy="0.95" r="0.6"><stop offset="0" stop-color="${BLUE}" stop-opacity="0.26"/><stop offset="1" stop-color="${BLUE}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${ORANGE}"/><stop offset="1" stop-color="${BLUE}"/></linearGradient>
-  </defs>
-  <rect width="${W}" height="${H}" fill="#0b0b0c"/><rect width="${W}" height="${H}" fill="url(#o)"/><rect width="${W}" height="${H}" fill="url(#b)"/>
+  <rect width="${W}" height="${H}" fill="#0b0b0c"/>
   <text x="72" y="328" font-family="${FONT}" font-weight="800" font-size="76" letter-spacing="-2" fill="#fafafa">${esc(copy.name)}</text>
   <text x="72" y="382" font-family="${FONT}" font-weight="500" font-size="30" fill="#e4e4e7">${esc(copy.tagline)}</text>
   <text x="72" y="430" font-family="${MONO}" font-size="20" fill="#a1a1aa">${esc(copy.detail.platforms)}</text>

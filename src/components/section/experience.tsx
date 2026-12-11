@@ -11,12 +11,12 @@ export function Experience({ t }: { t: SiteContent["experience"] }) {
           const current = job.end === null;
           return (
             <li key={job.company} className="relative pb-12 last:pb-0">
-              {/* Timeline dot; the current role gets the brand gradient and a soft pulse. */}
+              {/* Timeline dot; the current role is filled. */}
               <span
                 aria-hidden="true"
                 className={
                   current
-                    ? "absolute -start-[2.53rem] top-1.5 size-4 rounded-full bg-linear-to-br from-[#F05138] to-[#54C5F8] ring-4 ring-background motion-safe:animate-pulse"
+                    ? "absolute -start-[2.53rem] top-1.5 size-4 rounded-full bg-foreground ring-4 ring-background"
                     : "absolute -start-[2.4rem] top-2 size-3 rounded-full bg-muted-foreground/60 ring-4 ring-background"
                 }
               />
